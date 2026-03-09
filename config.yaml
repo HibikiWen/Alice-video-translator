@@ -1,0 +1,32 @@
+# 本地视频翻译系统 - 配置示例
+# 复制为 config.yaml 后按需修改
+
+# 源语言（留空则自动检测；日语视频可填 ja 以加快识别）
+source_language: "ja"
+
+# 目标语言（ISO 639-1，如 zh, en, ja）
+target_language: "zh"
+
+# Whisper 模型：tiny, base, small, medium, large-v2, large-v3
+# 越大越准越慢，CPU 建议 base 或 small
+whisper_model: "base"
+whisper_device: "cpu"  # 有 NVIDIA GPU 可改为 cuda
+whisper_compute_type: "int8"  # float16 / int8，CPU 用 int8
+
+# 本地翻译模型（Helsinki-NLP 小模型，按语向选一个）
+# 日语→中文（无直接模型，用链式：日→英→中）
+translate_model:
+  - "Helsinki-NLP/opus-mt-ja-en"
+  - "Helsinki-NLP/opus-mt-en-zh"
+# 其他语向示例（单模型，可改为字符串）:
+# 英->中: translate_model: "Helsinki-NLP/opus-mt-en-zh"
+# 中->英: translate_model: "Helsinki-NLP/opus-mt-zh-en"
+# 更多: https://huggingface.co/Helsinki-NLP
+
+# 输出
+output_dir: "output"
+keep_original_subtitles: true  # 是否同时输出原文 SRT
+
+# 音频提取（ffmpeg）
+sample_rate: 16000
+channels: 1

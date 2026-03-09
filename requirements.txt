@@ -1,0 +1,37 @@
+# 本地视频翻译系统依赖
+# 请使用 Python 3.10 / 3.11 / 3.12（PyTorch 暂不支持 3.13+）
+
+# 音视频：提取音频（若用 ffmpeg 命令行则可不装 pydub，见 audio.py 实现）
+# ffmpeg 需单独安装：brew install ffmpeg
+
+# 语音识别（本地 Whisper，带时间戳）——改用 openai-whisper，避免 ctranslate2 崩溃
+openai-whisper>=20231117
+
+# 本地翻译：Helsinki-NLP 小模型，中英/日中等语向
+transformers>=4.36.0,<5.0.0
+torch>=2.2.0,<2.3.0
+sentencepiece>=0.1.99
+
+# 配置与 CLI
+pyyaml>=6.0
+click>=8.0
+
+# 本地视频翻译系统依赖
+# 请使用 Python 3.10 / 3.11 / 3.12（PyTorch 暂不支持 3.13+）
+
+# 音视频：提取音频（若用 ffmpeg 命令行则可不装 pydub，见 audio.py 实现）
+# ffmpeg 需单独安装：brew install ffmpeg
+
+# 语音识别（本地 Whisper，带时间戳）
+faster-whisper>=1.0.0
+
+# 本地翻译：Helsinki-NLP 小模型，中英等常见语向
+transformers>=4.36.0
+sentencepiece>=0.1.99
+
+# 可选：若用 NLLB 多语言大模型，显存需求更高
+# transformers 已包含
+
+# 配置与 CLI
+pyyaml>=6.0
+click>=8.0
